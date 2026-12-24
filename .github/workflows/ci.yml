@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Set up Python 3.11 and dependencies
+        run: |
+          uv venv --python 3.11
+          uv pip install pytest ruff httpx pydantic
+      - name: Lint and format check
+        run: |
+          .venv/bin/ruff check .
+          .venv/bin/ruff format --check .
+      - name: Run unit tests
+        run: .venv/bin/pytest -v
