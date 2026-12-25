@@ -316,7 +316,10 @@ class Filter:
         return url
 
     def _build_headers(self) -> dict[str, str]:
-        headers: dict[str, str] = {"Accept": "application/json"}
+        headers: dict[str, str] = {
+            "Accept": "application/json",
+            "User-Agent": "claude-mem-open-webui/0.1.0",
+        }
         token = (self.valves.local_api_token or "").strip()
         if token:
             headers["X-Claude-Mem-Token"] = token
